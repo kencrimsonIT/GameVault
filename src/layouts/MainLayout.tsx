@@ -1,4 +1,4 @@
-import { ShoppingCart } from "lucide-react";
+import { ShoppingCart, User } from "lucide-react";
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { selectCartCount } from "../features/cart";
 import { useAppSelector } from "../store/hooks";
@@ -41,10 +41,15 @@ export default function MainLayout() {
             </nav>
           </div>
 
-          <Link className={styles.cartLink} to="/cart" aria-label="Giỏ hàng">
-            <ShoppingCart size={20} aria-hidden="true" />
-            {cartCount > 0 && <span className={styles.cartBadge}>{cartCount}</span>}
-          </Link>
+          <div className={styles.actions}>
+            <Link className={styles.iconLink} to="/cart" aria-label="Giỏ hàng">
+              <ShoppingCart size={20} aria-hidden="true" />
+              {cartCount > 0 && <span className={styles.cartBadge}>{cartCount}</span>}
+            </Link>
+            <Link className={styles.iconLink} to="/profile" aria-label="Tài khoản">
+              <User size={20} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </header>
 

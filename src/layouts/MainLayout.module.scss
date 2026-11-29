@@ -95,7 +95,13 @@
   color: $primary-container;
 }
 
-.cartLink {
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.iconLink {
   position: relative;
   display: inline-flex;
   align-items: center;
