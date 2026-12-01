@@ -2,7 +2,7 @@ import {useGetGamesQuery} from "../api/gameApi.ts";
 import type {Game} from "../types/game.types.ts";
 import {getRelatedGames} from "../utils/relatedGames.ts";
 import GameCard from "./GameCard.tsx";
-import styles from "./RelatedGames.module.scss";
+import styles from "./RelatedGame.module.scss";
 
 type Props = {
     game: Game
