@@ -1,10 +1,10 @@
-$border: #3b4a3f;
-$primary: #00f090;
+$border: #33373d;
+$text: #e2e2e6;
 
 .gallery {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   min-width: 0;
 }
 
@@ -13,8 +13,7 @@ $primary: #00f090;
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border: 1px solid $border;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 .thumbs {
@@ -27,11 +26,9 @@ $primary: #00f090;
   padding: 0;
   overflow: hidden;
   border: 2px solid transparent;
-  border-radius: 4px;
+  border-radius: 6px;
   background: none;
   cursor: pointer;
-  opacity: 0.6;
-  transition: opacity 0.2s, border-color 0.2s;
 
   img {
     display: block;
@@ -41,11 +38,10 @@ $primary: #00f090;
   }
 
   &:hover {
-    opacity: 1;
+    border-color: $border;
   }
 }
 
 .thumbActive {
-  border-color: $primary;
-  opacity: 1;
+  border-color: $text;
 }

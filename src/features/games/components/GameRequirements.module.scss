@@ -1,28 +1,22 @@
-$surface: #1a1c1f;
-$surface-lowest: #0c0e11;
-$border: #3b4a3f;
+$border: #33373d;
 $text: #e2e2e6;
-$text-muted: #bacbbc;
-$primary: #00f090;
-$font-display: 'Space Grotesk', 'Be Vietnam Pro', sans-serif;
+$text-muted: #a3a8b0;
 
 .section {
-  margin-top: 24px;
-  padding: 24px;
-  border: 1px solid $border;
-  border-radius: 4px;
-  background-color: $surface;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid $border;
 }
 
 .title {
-  margin: 0 0 16px;
-  font-family: $font-display;
+  margin: 0 0 12px;
   font-size: 20px;
+  font-weight: 700;
 }
 
 .columns {
   display: grid;
-  gap: 16px;
+  gap: 24px;
 
   @media (min-width: 768px) {
     grid-template-columns: 1fr 1fr;
@@ -30,27 +24,18 @@ $font-display: 'Space Grotesk', 'Be Vietnam Pro', sans-serif;
 }
 
 .column {
-  padding: 16px;
-  border: 1px solid $border;
-  border-radius: 4px;
-  background-color: $surface-lowest;
-}
-
-.highlight {
-  border-color: $primary;
+  min-width: 0;
 }
 
 .columnTitle {
-  margin: 0 0 12px;
-  color: $text;
+  margin: 0 0 8px;
+  color: $text-muted;
   font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 600;
 }
 
 .highlight .columnTitle {
-  color: $primary;
+  color: $text;
 }
 
 .list {
@@ -63,7 +48,7 @@ $font-display: 'Space Grotesk', 'Be Vietnam Pro', sans-serif;
   gap: 16px;
   padding: 8px 0;
   border-bottom: 1px solid $border;
-  font-size: 13px;
+  font-size: 14px;
 
   &:last-child {
     border-bottom: none;
@@ -75,7 +60,6 @@ $font-display: 'Space Grotesk', 'Be Vietnam Pro', sans-serif;
 
   dd {
     margin: 0;
-    color: $text;
     text-align: right;
   }
 }
