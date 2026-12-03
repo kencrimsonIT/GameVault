@@ -26,18 +26,18 @@ export default function GameDetailPage() {
 
     if (isLoading) {
         return (
-            <main className={styles.page}>
+            <div className={styles.page}>
                 <p className={styles.status}>Đang tải game...</p>
-            </main>
+            </div>
         )
     }
 
     if (!isValidId || error || !game) {
         return (
-            <main className={styles.page}>
+            <div className={styles.page}>
                 <p className={styles.status}>Không tìm thấy game này.</p>
                 <Link to="/games" className={styles.backLink}>← Quay lại danh sách game</Link>
-            </main>
+            </div>
         )
     }
 
@@ -47,7 +47,7 @@ export default function GameDetailPage() {
         : 0
 
     return (
-        <main className={styles.page}>
+        <div className={styles.page}>
             <div className={styles.container}>
                 <nav className={styles.breadcrumb} aria-label="Đường dẫn">
                     <Link to="/games">Games</Link>
@@ -121,6 +121,6 @@ export default function GameDetailPage() {
                 <GameRequirements requirements={game.requirements}/>
                 <RelatedGames game={game}/>
             </div>
-        </main>
+        </div>
     )
 }

@@ -87,7 +87,7 @@ export default function GameListPage() {
     }
 
     return (
-        <main className={styles.page}>
+        <div className={styles.page}>
             <div className={styles.container}>
                 <header className={styles.header}>
                     <h1 className={styles.title}>Danh sách game</h1>
@@ -111,6 +111,6 @@ export default function GameListPage() {
                     <section>{content}</section>
                 </div>
             </div>
-        </main>
+        </div>
     )
 }
