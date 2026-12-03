@@ -1,10 +1,11 @@
 import {Heart, ShoppingCart, Star} from "lucide-react";
+import {Link} from "react-router-dom";
 import type {Game} from "../types/game.types.ts";
 import {formatCurrency} from "../../../utils/formatCurrency.ts";
 import {useAppDispatch, useAppSelector} from "../../../store/hooks.ts";
 import {toggleWishlist} from "../../wishlist/slices/wishlistSlice.ts";
 import styles from "./GameCard.module.scss";
-import {Link} from "react-router-dom";
+
 type Props = {
     game: Game;
 }
@@ -28,9 +29,6 @@ export default function GameCard({game}: Props) {
                 <Link to={`/games/${game.id}`} className={styles.coverLink}>
                     <img className={styles.cover} src={game.cover} alt={game.title} loading="lazy"/>
                 </Link>
-                {hasDiscount && (
-                    <span className={styles.discount}>-{discountPercent}%</span>
-                )}
 
                 <button
                     type="button"
@@ -46,25 +44,22 @@ export default function GameCard({game}: Props) {
             </div>
 
             <div className={styles.body}>
-                <div className={styles.tags}>
-                    {game.genres.map(genre => (
-                        <span key={genre} className={styles.tag}>{genre}</span>
-                    ))}
-                </div>
-
                 <h2 className={styles.title}>
                     <Link to={`/games/${game.id}`} className={styles.titleLink}>{game.title}</Link>
                 </h2>
-                <div className={styles.rating}>
+                <p className={styles.genres}>{game.genres.join(' · ')}</p>
+                <p className={styles.rating}>
                     <Star size={14} className={styles.star}/>
-                    <strong>{game.rating}</strong>
-                    <span>({game.reviewCount.toLocaleString('en-US')})</span>
-                </div>
+                    {game.rating} ({game.reviewCount.toLocaleString('vi-VN')} đánh giá)
+                </p>
 
                 <div className={styles.footer}>
-                    <div>
+                    <div className={styles.prices}>
                         {hasDiscount && (
-                            <span className={styles.oldPrice}>{formatCurrency(game.originalPrice)}</span>
+                            <span className={styles.oldPriceRow}>
+                                <s className={styles.oldPrice}>{formatCurrency(game.originalPrice)}</s>
+                                <span className={styles.discount}>-{discountPercent}%</span>
+                            </span>
                         )}
                         <span className={styles.price}>{formatCurrency(game.price)}</span>
                     </div>

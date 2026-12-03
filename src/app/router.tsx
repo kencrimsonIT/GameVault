@@ -19,15 +19,15 @@ export const router = createBrowserRouter([
                 path: '/',
                 element: <HomePage/>,
             },
+            {
+                path: '/games',
+                element: <GameListPage/>,
+            },
+            {
+                path: '/games/:id',
+                element: <GameDetailPage/>,
+            },
         ],
-    },
-    {
-        path: '/games',
-        element: <GameListPage/>,
-    },
-    {
-        path: '/games/:id',
-        element: <GameDetailPage/>,
     },
     {
         element: <AuthLayout/>,

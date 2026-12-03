@@ -1,18 +1,17 @@
 $background: #111317;
-$surface: #1a1c1f;
-$surface-lowest: #0c0e11;
-$border: #3b4a3f;
+$border: #33373d;
+$border-hover: #4a4f57;
 $text: #e2e2e6;
-$text-muted: #bacbbc;
+$text-muted: #a3a8b0;
 $primary: #00f090;
 $on-primary: #00210f;
 $star: #f5b544;
-$font-display: 'Space Grotesk', 'Be Vietnam Pro', sans-serif;
-$font-body: 'Be Vietnam Pro', 'Space Grotesk', sans-serif;
+$sale: #ff8a65;
+$heart: #ff6b81;
+$font-body: 'Be Vietnam Pro', sans-serif;
 
 .page {
   box-sizing: border-box;
-  min-height: 100vh;
   padding: 32px 16px;
   background-color: $background;
   color: $text;
@@ -32,7 +31,7 @@ $font-body: 'Be Vietnam Pro', 'Space Grotesk', sans-serif;
 
 .backLink {
   display: block;
-  color: $primary;
+  color: $text;
   text-align: center;
 }
 
@@ -40,16 +39,15 @@ $font-body: 'Be Vietnam Pro', 'Space Grotesk', sans-serif;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
   color: $text-muted;
   font-size: 14px;
 
   a {
     color: $text-muted;
-    text-decoration: none;
 
     &:hover {
-      color: $primary;
+      color: $text;
     }
   }
 
@@ -68,29 +66,36 @@ $font-body: 'Be Vietnam Pro', 'Space Grotesk', sans-serif;
   }
 }
 
-.cover {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border: 1px solid $border;
-  border-radius: 4px;
-}
-
 .info {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 24px;
-  border: 1px solid $border;
-  border-radius: 4px;
-  background-color: $surface;
+  gap: 14px;
 }
 
 .title {
   margin: 0;
-  font-family: $font-display;
-  font-size: clamp(28px, 4vw, 36px);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.genres {
+  margin: 0;
+  color: $text-muted;
+  font-size: 14px;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: $text-muted;
+  font-size: 14px;
+}
+
+.star {
+  color: $star;
 }
 
 .meta {
@@ -98,78 +103,45 @@ $font-body: 'Be Vietnam Pro', 'Space Grotesk', sans-serif;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
   margin: 0;
+  padding: 14px 0;
+  border-top: 1px solid $border;
+  border-bottom: 1px solid $border;
 
   dt {
     color: $text-muted;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   dd {
-    margin: 4px 0 0;
+    margin: 2px 0 0;
     font-size: 14px;
   }
 }
 
-.rating {
+.priceBox {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.oldPriceRow {
   display: flex;
   align-items: center;
   gap: 8px;
   margin: 0;
   color: $text-muted;
-
-  strong {
-    color: $text;
-  }
-}
-
-.star {
-  color: $star;
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.tag {
-  padding: 2px 8px;
-  border: 1px solid $border;
-  border-radius: 2px;
-  color: $text-muted;
-  font-size: 12px;
-}
-
-.priceBox {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  padding: 16px;
-  border: 1px solid $border;
-  border-radius: 4px;
-  background-color: $surface-lowest;
+  font-size: 14px;
 }
 
 .discount {
-  padding: 2px 8px;
-  border-radius: 2px;
-  background-color: $primary;
-  color: $on-primary;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.oldPrice {
-  color: $text-muted;
-  text-decoration: line-through;
+  color: $sale;
+  font-weight: 600;
 }
 
 .price {
-  margin-left: auto;
   color: $primary;
-  font-family: $font-display;
   font-size: 28px;
+  font-weight: 700;
 }
 
 .primaryButton,
@@ -178,8 +150,8 @@ $font-body: 'Be Vietnam Pro', 'Space Grotesk', sans-serif;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 48px;
-  border-radius: 4px;
+  height: 46px;
+  border-radius: 6px;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -202,34 +174,31 @@ $font-body: 'Be Vietnam Pro', 'Space Grotesk', sans-serif;
   color: $text;
 
   &:hover {
-    border-color: $primary;
+    border-color: $border-hover;
   }
 }
 
 .active {
-  border-color: $primary;
-  color: $primary;
+  color: $heart;
 }
 
 .note {
-  margin: -8px 0 0;
+  margin: -6px 0 0;
   color: $text-muted;
   font-size: 12px;
   text-align: center;
 }
 
 .section {
-  margin-top: 24px;
-  padding: 24px;
-  border: 1px solid $border;
-  border-radius: 4px;
-  background-color: $surface;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid $border;
 }
 
 .sectionTitle {
-  margin: 0 0 12px;
-  font-family: $font-display;
+  margin: 0 0 10px;
   font-size: 20px;
+  font-weight: 700;
 }
 
 .description {

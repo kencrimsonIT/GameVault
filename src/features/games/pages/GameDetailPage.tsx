@@ -1,7 +1,10 @@
+import {useEffect} from "react";
 import {Link, useParams} from "react-router-dom";
 import {Heart, ShoppingCart, Star} from "lucide-react";
 import {useGetGameByIdQuery} from "../api/gameApi.ts";
 import GameGallery from "../components/GameGallery.tsx";
+import GameRequirements from "../components/GameRequirements.tsx";
+import RelatedGames from "../components/RelatedGames.tsx";
 import {formatCurrency} from "../../../utils/formatCurrency.ts";
 import {formatDate} from "../../../utils/formatDate.ts";
 import {useAppDispatch, useAppSelector} from "../../../store/hooks.ts";
@@ -17,20 +20,24 @@ export default function GameDetailPage() {
     const dispatch = useAppDispatch()
     const isWishlisted = useAppSelector(state => state.wishlist.ids.includes(gameId))
 
+    useEffect(() => {
+        window.scrollTo(0, 0)
+    }, [gameId])
+
     if (isLoading) {
         return (
-            <main className={styles.page}>
+            <div className={styles.page}>
                 <p className={styles.status}>Đang tải game...</p>
-            </main>
+            </div>
         )
     }
 
     if (!isValidId || error || !game) {
         return (
-            <main className={styles.page}>
+            <div className={styles.page}>
                 <p className={styles.status}>Không tìm thấy game này.</p>
                 <Link to="/games" className={styles.backLink}>← Quay lại danh sách game</Link>
-            </main>
+            </div>
         )
     }
 
@@ -40,7 +47,7 @@ export default function GameDetailPage() {
         : 0
 
     return (
-        <main className={styles.page}>
+        <div className={styles.page}>
             <div className={styles.container}>
                 <nav className={styles.breadcrumb} aria-label="Đường dẫn">
                     <Link to="/games">Games</Link>
@@ -50,8 +57,14 @@ export default function GameDetailPage() {
 
                 <div className={styles.top}>
                     <GameGallery key={game.id} images={game.screenshots} title={game.title}/>
+
                     <section className={styles.info}>
                         <h1 className={styles.title}>{game.title}</h1>
+                        <p className={styles.genres}>{game.genres.join(' · ')}</p>
+                        <p className={styles.rating}>
+                            <Star size={16} className={styles.star}/>
+                            {game.rating}/5 ({game.reviewCount.toLocaleString('vi-VN')} đánh giá)
+                        </p>
 
                         <dl className={styles.meta}>
                             <div>
@@ -72,24 +85,12 @@ export default function GameDetailPage() {
                             </div>
                         </dl>
 
-                        <p className={styles.rating}>
-                            <Star size={16} className={styles.star}/>
-                            <strong>{game.rating}/5</strong>
-                            <span>({game.reviewCount.toLocaleString('en-US')} đánh giá)</span>
-                        </p>
-
-                        <div className={styles.tags}>
-                            {game.genres.map(genre => (
-                                <span key={genre} className={styles.tag}>{genre}</span>
-                            ))}
-                        </div>
-
                         <div className={styles.priceBox}>
                             {hasDiscount && (
-                                <>
+                                <p className={styles.oldPriceRow}>
+                                    <s>{formatCurrency(game.originalPrice)}</s>
                                     <span className={styles.discount}>-{discountPercent}%</span>
-                                    <span className={styles.oldPrice}>{formatCurrency(game.originalPrice)}</span>
-                                </>
+                                </p>
                             )}
                             <strong className={styles.price}>{formatCurrency(game.price)}</strong>
                         </div>
@@ -116,7 +117,10 @@ export default function GameDetailPage() {
                     <h2 className={styles.sectionTitle}>Giới thiệu</h2>
                     <p className={styles.description}>{game.description}</p>
                 </section>
+
+                <GameRequirements requirements={game.requirements}/>
+                <RelatedGames game={game}/>
             </div>
-        </main>
+        </div>
     )
 }
