@@ -1,0 +1,39 @@
+import {useGetGamesQuery} from "../../games/api/gameApi.ts";
+import GameCard from "../../games/components/GameCard.tsx";
+import {useAppSelector} from "../../../store/hooks.ts";
+import styles from "./WishlistPage.module.scss";
+
+export default function WishlistPage() {
+    const {data: games = [], isLoading, error} = useGetGamesQuery()
+    const wishlistIds = useAppSelector(state => state.wishlist.ids)
+
+    const wishlistGames = games.filter(game => wishlistIds.includes(game.id))
+
+    let content
+    if (isLoading) {
+        content = <p className={styles.status}>Đang tải danh sách...</p>
+    } else if (error) {
+        content = <p className={styles.status}>Không tải được danh sách game. Hãy kiểm tra pnpm api.</p>
+    } else {
+        content = (
+            <div className={styles.grid}>
+                {wishlistGames.map(game => (
+                    <GameCard key={game.id} game={game}/>
+                ))}
+            </div>
+        )
+    }
+
+    return (
+        <div className={styles.page}>
+            <div className={styles.container}>
+                <header className={styles.header}>
+                    <h1 className={styles.title}>Wishlist</h1>
+                    <p className={styles.summary}>{wishlistGames.length} game đã thích</p>
+                </header>
+
+                {content}
+            </div>
+        </div>
+    )
+}

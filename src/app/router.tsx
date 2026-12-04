@@ -10,6 +10,7 @@ import HomePage from '../pages/HomePage'
 import NotFoundPage from '../pages/NotFoundPage'
 import GameListPage from '../features/games/pages/GameListPage'
 import GameDetailPage from '../features/games/pages/GameDetailPage'
+import WishlistPage from '../features/wishlist/pages/WishlistPage'
 
 export const router = createBrowserRouter([
     {
@@ -26,6 +27,10 @@ export const router = createBrowserRouter([
             {
                 path: '/games/:id',
                 element: <GameDetailPage/>,
+            },
+            {
+                path: '/wishlist',
+                element: <WishlistPage/>,
             },
         ],
     },
