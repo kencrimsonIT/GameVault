@@ -2,12 +2,12 @@ import {Link} from "react-router-dom";
 import {useGetGamesQuery} from "../../games/api/gameApi.ts";
 import GameCard from "../../games/components/GameCard.tsx";
 import {useAppDispatch, useAppSelector} from "../../../store/hooks.ts";
-import {clearWishlist} from "../slices/wishlistSlice.ts";
+import {clearWishlist, selectWishlistIds} from "../slices/wishlistSlice.ts";
 import styles from "./WishlistPage.module.scss";
 
 export default function WishlistPage() {
     const {data: games = [], isLoading, error} = useGetGamesQuery()
-    const wishlistIds = useAppSelector(state => state.wishlist.ids)
+    const wishlistIds = useAppSelector(selectWishlistIds)
     const dispatch = useAppDispatch()
 
     const wishlistGames = games.filter(game => wishlistIds.includes(game.id))

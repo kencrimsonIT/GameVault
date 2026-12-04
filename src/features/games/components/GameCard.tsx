@@ -3,7 +3,7 @@ import {Link} from "react-router-dom";
 import type {Game} from "../types/game.types.ts";
 import {formatCurrency} from "../../../utils/formatCurrency.ts";
 import {useAppDispatch, useAppSelector} from "../../../store/hooks.ts";
-import {toggleWishlist} from "../../wishlist/slices/wishlistSlice.ts";
+import {selectIsWishlisted, toggleWishlist} from "../../wishlist/slices/wishlistSlice.ts";
 import styles from "./GameCard.module.scss";
 
 type Props = {
@@ -12,7 +12,7 @@ type Props = {
 
 export default function GameCard({game}: Props) {
     const dispatch = useAppDispatch()
-    const isWishlisted = useAppSelector(state => state.wishlist.ids.includes(game.id))
+    const isWishlisted = useAppSelector(selectIsWishlisted(game.id))
 
     const hasDiscount = game.originalPrice > game.price
     const discountPercent = hasDiscount

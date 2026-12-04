@@ -8,7 +8,7 @@ import RelatedGames from "../components/RelatedGames.tsx";
 import {formatCurrency} from "../../../utils/formatCurrency.ts";
 import {formatDate} from "../../../utils/formatDate.ts";
 import {useAppDispatch, useAppSelector} from "../../../store/hooks.ts";
-import {toggleWishlist} from "../../wishlist/slices/wishlistSlice.ts";
+import {selectIsWishlisted, toggleWishlist} from "../../wishlist/slices/wishlistSlice.ts";
 import styles from "./GameDetailPage.module.scss";
 
 export default function GameDetailPage() {
@@ -18,7 +18,7 @@ export default function GameDetailPage() {
 
     const {data: game, isLoading, error} = useGetGameByIdQuery(gameId, {skip: !isValidId})
     const dispatch = useAppDispatch()
-    const isWishlisted = useAppSelector(state => state.wishlist.ids.includes(gameId))
+    const isWishlisted = useAppSelector(selectIsWishlisted(gameId))
 
     useEffect(() => {
         window.scrollTo(0, 0)

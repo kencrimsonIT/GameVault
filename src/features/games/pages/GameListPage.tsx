@@ -9,6 +9,7 @@ import type {GameFilters, SortOption} from "../types/game.types.ts";
 import {countActiveFilters, filterGames, getUniqueValues, initialFilters} from "../utils/filterGames.ts";
 import {PAGE_SIZE, paginate, sortGames} from "../utils/sortGames.ts";
 import {useAppSelector} from "../../../store/hooks.ts";
+import {selectWishlistCount} from "../../wishlist/slices/wishlistSlice.ts";
 import styles from "./GameListPage.module.scss";
 
 export default function GameListPage() {
@@ -17,7 +18,7 @@ export default function GameListPage() {
         isLoading,
         error,
     } = useGetGamesQuery();
-    const wishlistCount = useAppSelector(state => state.wishlist.ids.length)
+    const wishlistCount = useAppSelector(selectWishlistCount)
     const [keyword, setKeyword] = useState('')
     const [filters, setFilters] = useState<GameFilters>(initialFilters)
     const [sortBy, setSortBy] = useState<SortOption>('popular')
