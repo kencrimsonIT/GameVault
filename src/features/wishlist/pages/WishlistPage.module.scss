@@ -44,3 +44,17 @@ $text-muted: #a3a8b0;
   color: $text-muted;
   text-align: center;
 }
+
+.empty {
+  padding: 48px 0;
+  text-align: center;
+}
+
+.emptyText {
+  margin: 0 0 12px;
+  color: $text-muted;
+}
+
+.emptyLink {
+  color: $text;
+}

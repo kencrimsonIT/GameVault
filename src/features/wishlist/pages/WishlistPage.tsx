@@ -1,3 +1,4 @@
+import {Link} from "react-router-dom";
 import {useGetGamesQuery} from "../../games/api/gameApi.ts";
 import GameCard from "../../games/components/GameCard.tsx";
 import {useAppSelector} from "../../../store/hooks.ts";
@@ -14,6 +15,13 @@ export default function WishlistPage() {
         content = <p className={styles.status}>Đang tải danh sách...</p>
     } else if (error) {
         content = <p className={styles.status}>Không tải được danh sách game. Hãy kiểm tra pnpm api.</p>
+    } else if (wishlistGames.length === 0) {
+        content = (
+            <div className={styles.empty}>
+                <p className={styles.emptyText}>Bạn chưa thích game nào.</p>
+                <Link to="/games" className={styles.emptyLink}>Xem danh sách game</Link>
+            </div>
+        )
     } else {
         content = (
             <div className={styles.grid}>
