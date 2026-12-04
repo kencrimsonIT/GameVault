@@ -1,13 +1,15 @@
 import {createSlice} from "@reduxjs/toolkit";
 import type {PayloadAction} from "@reduxjs/toolkit";
 import type {RootState} from "../../../store";
+import {getStorage} from "../../../services/storage";
+import {WISHLIST_STORAGE_KEY} from "../../../utils/constants";
 
 type WishlistState = {
     ids: number[]
 }
 
 const initialState: WishlistState = {
-    ids: [],
+    ids: getStorage<number[]>(WISHLIST_STORAGE_KEY, []),
 }
 
 const wishlistSlice = createSlice({
