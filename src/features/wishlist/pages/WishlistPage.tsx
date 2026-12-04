@@ -1,14 +1,22 @@
 import {Link} from "react-router-dom";
 import {useGetGamesQuery} from "../../games/api/gameApi.ts";
 import GameCard from "../../games/components/GameCard.tsx";
-import {useAppSelector} from "../../../store/hooks.ts";
+import {useAppDispatch, useAppSelector} from "../../../store/hooks.ts";
+import {clearWishlist} from "../slices/wishlistSlice.ts";
 import styles from "./WishlistPage.module.scss";
 
 export default function WishlistPage() {
     const {data: games = [], isLoading, error} = useGetGamesQuery()
     const wishlistIds = useAppSelector(state => state.wishlist.ids)
+    const dispatch = useAppDispatch()
 
     const wishlistGames = games.filter(game => wishlistIds.includes(game.id))
+
+    function handleClearAll() {
+        if (window.confirm('Xóa toàn bộ game khỏi Wishlist?')) {
+            dispatch(clearWishlist())
+        }
+    }
 
     let content
     if (isLoading) {
@@ -36,8 +44,15 @@ export default function WishlistPage() {
         <div className={styles.page}>
             <div className={styles.container}>
                 <header className={styles.header}>
-                    <h1 className={styles.title}>Wishlist</h1>
-                    <p className={styles.summary}>{wishlistGames.length} game đã thích</p>
+                    <div>
+                        <h1 className={styles.title}>Wishlist</h1>
+                        <p className={styles.summary}>{wishlistGames.length} game đã thích</p>
+                    </div>
+                    {wishlistIds.length > 0 && (
+                        <button type="button" className={styles.clearButton} onClick={handleClearAll}>
+                            Xóa hết
+                        </button>
+                    )}
                 </header>
 
                 {content}
