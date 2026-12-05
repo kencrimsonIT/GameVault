@@ -1,5 +1,6 @@
 import {ArrowLeft, Terminal} from 'lucide-react'
 import {Link, Outlet} from 'react-router-dom'
+import Footer from '../components/Footer'
 import styles from './AuthLayout.module.scss'
 
 const AuthLayout = () => {
@@ -23,23 +24,7 @@ const AuthLayout = () => {
                 <Outlet/>
             </main>
 
-            <footer className={styles.footer}>
-                <div className={styles.footerInner}>
-                    <div className={styles.footerBrand}>
-                        <span className={styles.footerName}>GameVault</span>
-                        <span className={styles.footerCopyright}>
-                            © 2024 GameVault. Mọi quyền được bảo lưu.
-                        </span>
-                    </div>
-
-                    <nav className={styles.footerLinks} aria-label="Liên kết chân trang">
-                        <a href="#">Điều khoản dịch vụ</a>
-                        <a href="#">Chính sách bảo mật</a>
-                        <a href="#">Hỗ trợ khách hàng</a>
-                        <a href="#">Giao dịch an toàn</a>
-                    </nav>
-                </div>
-            </footer>
+            <Footer/>
         </div>
     )
 }
