@@ -4,6 +4,7 @@ import type {Game} from "../types/game.types.ts";
 import {formatCurrency} from "../../../utils/formatCurrency.ts";
 import {useAppDispatch, useAppSelector} from "../../../store/hooks.ts";
 import {selectIsWishlisted, toggleWishlist} from "../../wishlist/slices/wishlistSlice.ts";
+import {addToCart} from "../../cart";
 import styles from "./GameCard.module.scss";
 
 type Props = {
@@ -13,7 +14,7 @@ type Props = {
 export default function GameCard({game}: Props) {
     const dispatch = useAppDispatch()
     const isWishlisted = useAppSelector(selectIsWishlisted(game.id))
-
+    const isInCart = useAppSelector(state => state.cart.items.some(item => item.id === game.id))
     const hasDiscount = game.originalPrice > game.price
     const discountPercent = hasDiscount
         ? Math.round((1 - game.price / game.originalPrice) * 100)
@@ -21,6 +22,17 @@ export default function GameCard({game}: Props) {
 
     function handleToggle() {
         dispatch(toggleWishlist(game.id))
+    }
+
+    function handleAddToCart() {
+        dispatch(addToCart({
+            id: game.id,
+            title: game.title,
+            developer: game.developer,
+            cover: game.cover,
+            price: game.price,
+            originalPrice: game.originalPrice,
+        }))
     }
 
     return (
@@ -64,7 +76,13 @@ export default function GameCard({game}: Props) {
                         <span className={styles.price}>{formatCurrency(game.price)}</span>
                     </div>
 
-                    <button type="button" className={styles.cartButton} aria-label="Thêm vào giỏ hàng">
+                    <button
+                        type="button"
+                        className={styles.cartButton}
+                        aria-label={isInCart ? 'Đã có trong giỏ hàng' : 'Thêm vào giỏ hàng'}
+                        disabled={isInCart}
+                        onClick={handleAddToCart}
+                    >
                         <ShoppingCart size={18}/>
                     </button>
                 </div>

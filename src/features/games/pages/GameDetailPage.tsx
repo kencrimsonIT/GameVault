@@ -9,6 +9,7 @@ import {formatCurrency} from "../../../utils/formatCurrency.ts";
 import {formatDate} from "../../../utils/formatDate.ts";
 import {useAppDispatch, useAppSelector} from "../../../store/hooks.ts";
 import {selectIsWishlisted, toggleWishlist} from "../../wishlist/slices/wishlistSlice.ts";
+import {addToCart} from "../../cart";
 import styles from "./GameDetailPage.module.scss";
 
 export default function GameDetailPage() {
@@ -19,7 +20,7 @@ export default function GameDetailPage() {
     const {data: game, isLoading, error} = useGetGameByIdQuery(gameId, {skip: !isValidId})
     const dispatch = useAppDispatch()
     const isWishlisted = useAppSelector(selectIsWishlisted(gameId))
-
+    const isInCart = useAppSelector(state => state.cart.items.some(item => item.id === gameId))
     useEffect(() => {
         window.scrollTo(0, 0)
     }, [gameId])
@@ -95,11 +96,22 @@ export default function GameDetailPage() {
                             <strong className={styles.price}>{formatCurrency(game.price)}</strong>
                         </div>
 
-                        <button type="button" className={styles.primaryButton} disabled>
+                        <button
+                            type="button"
+                            className={styles.primaryButton}
+                            disabled={isInCart}
+                            onClick={() => dispatch(addToCart({
+                                id: game.id,
+                                title: game.title,
+                                developer: game.developer,
+                                cover: game.cover,
+                                price: game.price,
+                                originalPrice: game.originalPrice,
+                            }))}
+                        >
                             <ShoppingCart size={18}/>
-                            Thêm vào giỏ hàng
+                            {isInCart ? 'Đã có trong giỏ hàng' : 'Thêm vào giỏ hàng'}
                         </button>
-                        <p className={styles.note}>Giỏ hàng sẽ hoạt động khi ghép phần Cart của nhóm.</p>
 
                         <button
                             type="button"
