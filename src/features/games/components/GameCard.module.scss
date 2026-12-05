@@ -158,4 +158,9 @@ $heart: #ff6b81;
     border-color: $border-hover;
     background-color: $surface-high;
   }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
 }

@@ -1,4 +1,5 @@
 import {useState} from "react";
+import {Link} from "react-router-dom";
 import {useGetGamesQuery} from "../api/gameApi.ts";
 import GameCard from "../components/GameCard.tsx";
 import GameFilter from "../components/GameFilter.tsx";
@@ -9,6 +10,7 @@ import type {GameFilters, SortOption} from "../types/game.types.ts";
 import {countActiveFilters, filterGames, getUniqueValues, initialFilters} from "../utils/filterGames.ts";
 import {PAGE_SIZE, paginate, sortGames} from "../utils/sortGames.ts";
 import {useAppSelector} from "../../../store/hooks.ts";
+import {selectWishlistCount} from "../../wishlist/slices/wishlistSlice.ts";
 import styles from "./GameListPage.module.scss";
 
 export default function GameListPage() {
@@ -17,7 +19,7 @@ export default function GameListPage() {
         isLoading,
         error,
     } = useGetGamesQuery();
-    const wishlistCount = useAppSelector(state => state.wishlist.ids.length)
+    const wishlistCount = useAppSelector(selectWishlistCount)
     const [keyword, setKeyword] = useState('')
     const [filters, setFilters] = useState<GameFilters>(initialFilters)
     const [sortBy, setSortBy] = useState<SortOption>('popular')
@@ -92,7 +94,9 @@ export default function GameListPage() {
                 <header className={styles.header}>
                     <h1 className={styles.title}>Danh sách game</h1>
                     <p className={styles.summary}>
-                        {sortedGames.length}/{games.length} game · {wishlistCount} đã thích
+                        {sortedGames.length}/{games.length} game ·{' '}<Link to="/wishlist"
+                                                                             className={styles.wishlistLink}>{wishlistCount} đã
+                        thích</Link>
                     </p>
                 </header>
                 <div className={styles.toolbar}>

@@ -77,3 +77,11 @@ $font-body: 'Be Vietnam Pro', 'Space Grotesk', sans-serif;
   color: $text-muted;
   text-align: center;
 }
+
+.wishlistLink {
+  color: $text-muted;
+
+  &:hover {
+    color: $text;
+  }
+}
