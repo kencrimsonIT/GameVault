@@ -1,54 +1,13 @@
-import {Headset, Home, Lock, LogIn, Search, ShoppingCart, User} from 'lucide-react'
+import {Headset, Home, Lock, LogIn} from 'lucide-react'
 import {Link} from 'react-router-dom'
+import Footer from '../components/Footer'
+import MainHeader from '../components/MainHeader'
 import styles from './ForbiddenPage.module.scss'
 
 const ForbiddenPage = () => {
     return (
         <div className={styles.page}>
-            <header className={styles.header}>
-                <div className={styles.headerInner}>
-                    <div className={styles.headerGroup}>
-                        <Link className={styles.brand} to="/">
-                            <span className={styles.brandMark} aria-hidden="true"/>
-                            GameVault
-                        </Link>
-
-                        <nav className={styles.nav} aria-label="Điều hướng chính">
-                            <Link className={styles.navLink} to="/">
-                                Trang chủ
-                            </Link>
-                            <Link className={styles.navLink} to="/games">
-                                Games
-                            </Link>
-                            <Link className={styles.navLink} to="/wishlist">
-                                Wishlist
-                            </Link>
-                        </nav>
-                    </div>
-
-                    <div className={styles.headerActions}>
-                        <div className={styles.search}>
-                            <Search className={styles.searchIcon} size={18} aria-hidden="true"/>
-                            <input
-                                className={styles.searchInput}
-                                type="search"
-                                placeholder="Tìm kiếm trò chơi..."
-                                aria-label="Tìm kiếm trò chơi"
-                            />
-                            <kbd className={styles.searchShortcut}>⌘K</kbd>
-                        </div>
-
-                        <div className={styles.iconGroup}>
-                            <button className={styles.iconButton} type="button" aria-label="Giỏ hàng">
-                                <ShoppingCart size={20} aria-hidden="true"/>
-                            </button>
-                            <button className={styles.iconButton} type="button" aria-label="Tài khoản">
-                                <User size={20} aria-hidden="true"/>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </header>
+            <MainHeader searchPlaceholder="Tìm kiếm trò chơi..." searchShortcut="⌘K"/>
 
             <main className={styles.main}>
                 <div className={styles.content}>
@@ -109,24 +68,7 @@ const ForbiddenPage = () => {
                 </div>
             </main>
 
-            <footer className={styles.footer}>
-                <div className={styles.footerInner}>
-                    <div className={styles.footerBrand}>
-                        <span className={styles.footerName}>GameVault</span>
-                        <span className={styles.footerDivider} aria-hidden="true">
-              |
-            </span>
-                        <span className={styles.footerCopyright}>© 2024 GameVault. Mọi quyền được bảo lưu.</span>
-                    </div>
-
-                    <nav className={styles.footerLinks} aria-label="Liên kết chân trang">
-                        <a href="#">Điều khoản dịch vụ</a>
-                        <a href="#">Chính sách bảo mật</a>
-                        <a href="#">Hỗ trợ khách hàng</a>
-                        <a href="#">Giao dịch an toàn</a>
-                    </nav>
-                </div>
-            </footer>
+            <Footer/>
         </div>
     )
 }
