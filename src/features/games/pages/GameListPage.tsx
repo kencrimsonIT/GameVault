@@ -1,4 +1,5 @@
 import {useState} from "react";
+import {Link} from "react-router-dom";
 import {useGetGamesQuery} from "../api/gameApi.ts";
 import GameCard from "../components/GameCard.tsx";
 import GameFilter from "../components/GameFilter.tsx";
@@ -93,7 +94,9 @@ export default function GameListPage() {
                 <header className={styles.header}>
                     <h1 className={styles.title}>Danh sách game</h1>
                     <p className={styles.summary}>
-                        {sortedGames.length}/{games.length} game · {wishlistCount} đã thích
+                        {sortedGames.length}/{games.length} game ·{' '}<Link to="/wishlist"
+                                                                             className={styles.wishlistLink}>{wishlistCount} đã
+                        thích</Link>
                     </p>
                 </header>
                 <div className={styles.toolbar}>
