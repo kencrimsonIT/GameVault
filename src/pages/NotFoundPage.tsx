@@ -1,7 +1,8 @@
-import {Flame, Gamepad2, Home, LayoutGrid, Search, ShoppingCart, User} from 'lucide-react'
+import {Flame, Gamepad2, Home, LayoutGrid, Search} from 'lucide-react'
 import type {FormEvent} from 'react'
 import {Link, useNavigate} from 'react-router-dom'
 import Footer from '../components/Footer'
+import MainHeader from '../components/MainHeader'
 import styles from './NotFoundPage.module.scss'
 
 type TrendingGame = {
@@ -48,49 +49,7 @@ const NotFoundPage = () => {
 
     return (
         <div className={styles.page}>
-            <header className={styles.header}>
-                <div className={styles.headerInner}>
-                    <div className={styles.headerGroup}>
-                        <Link className={styles.brand} to="/">
-                            <span className={styles.brandMark} aria-hidden="true"/>
-                            GameVault
-                        </Link>
-
-                        <nav className={styles.nav} aria-label="Điều hướng chính">
-                            <Link className={styles.navLink} to="/">
-                                Trang chủ
-                            </Link>
-                            <Link className={styles.navLink} to="/games">
-                                Games
-                            </Link>
-                            <Link className={styles.navLink} to="/wishlist">
-                                Wishlist
-                            </Link>
-                        </nav>
-                    </div>
-
-                    <div className={styles.headerActions}>
-                        <div className={styles.search}>
-                            <Search className={styles.searchIcon} size={18} aria-hidden="true"/>
-                            <input
-                                className={styles.searchInput}
-                                type="search"
-                                placeholder="Tìm kiếm game..."
-                                aria-label="Tìm kiếm game"
-                            />
-                        </div>
-
-                        <div className={styles.iconGroup}>
-                            <button className={styles.iconButton} type="button" aria-label="Giỏ hàng">
-                                <ShoppingCart size={20} aria-hidden="true"/>
-                            </button>
-                            <button className={styles.iconButton} type="button" aria-label="Tài khoản">
-                                <User size={20} aria-hidden="true"/>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </header>
+            <MainHeader searchPlaceholder="Tìm kiếm game..."/>
 
             <main className={styles.main}>
                 <section className={styles.content} aria-labelledby="not-found-title">
