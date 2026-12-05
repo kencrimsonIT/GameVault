@@ -1,5 +1,6 @@
 import { ShoppingCart } from "lucide-react";
 import { Link, NavLink, Outlet } from "react-router-dom";
+import Footer from "../components/Footer";
 import { selectCartCount } from "../features/cart";
 import { useAppSelector } from "../store/hooks";
 import styles from "./MainLayout.module.scss";
@@ -52,10 +53,7 @@ export default function MainLayout() {
         <Outlet />
       </main>
 
-      <footer className={styles.footer}>
-        <span>GameVault</span>
-        <span>© {new Date().getFullYear()} GameVault. Mọi quyền được bảo lưu.</span>
-      </footer>
+      <Footer />
     </div>
   );
 }
