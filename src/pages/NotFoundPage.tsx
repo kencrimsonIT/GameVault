@@ -1,6 +1,7 @@
 import {Flame, Gamepad2, Home, LayoutGrid, Search, ShoppingCart, User} from 'lucide-react'
 import type {FormEvent} from 'react'
 import {Link, useNavigate} from 'react-router-dom'
+import Footer from '../components/Footer'
 import styles from './NotFoundPage.module.scss'
 
 type TrendingGame = {
@@ -192,26 +193,7 @@ const NotFoundPage = () => {
                 </section>
             </main>
 
-            <footer className={styles.footer}>
-                <div className={styles.footerInner}>
-                    <div className={styles.footerBrand}>
-                        <span className={styles.footerName}>GameVault</span>
-                        <span className={styles.footerDivider} aria-hidden="true">
-                            •
-                        </span>
-                        <span className={styles.footerCopyright}>
-                            © 2024 GameVault. Mọi quyền được bảo lưu.
-                        </span>
-                    </div>
-
-                    <nav className={styles.footerLinks} aria-label="Liên kết chân trang">
-                        <a href="#">Điều khoản dịch vụ</a>
-                        <a href="#">Chính sách bảo mật</a>
-                        <a href="#">Hỗ trợ khách hàng</a>
-                        <a href="#">Giao dịch an toàn</a>
-                    </nav>
-                </div>
-            </footer>
+            <Footer/>
         </div>
     )
 }
