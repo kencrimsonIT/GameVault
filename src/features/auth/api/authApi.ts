@@ -77,8 +77,19 @@ export const authApi = {
         if (record.status === 'suspended') {
             throw new AuthApiError('Tài khoản của bạn đã bị tạm khóa')
         }
+    },
 
-        // Demo storefront has no mail service, so the recovery email is simulated.
+    async updatePasswordByEmail(email: string, password: string): Promise<void> {
+        const record = await findUserByEmail(normalizeEmail(email))
+
+        if (!record) {
+            throw new AuthApiError('Không tìm thấy tài khoản với email này')
+        }
+
+        await axiosInstance.patch<UserRecord>(`/users/${record.id}`, {
+            password,
+            updatedAt: new Date().toISOString(),
+        })
     },
 
     async register(payload: RegisterPayload): Promise<AuthSession> {
