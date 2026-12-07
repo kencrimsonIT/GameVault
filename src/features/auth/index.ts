@@ -5,6 +5,7 @@ export { default as SocialAuthButtons } from './components/SocialAuthButtons'
 export { default as AuthPage } from './pages/AuthPage'
 export { default as AuthCallbackPage } from './pages/AuthCallbackPage'
 export { default as ForgotPasswordPage } from './pages/ForgotPasswordPage'
+export { default as ResetPasswordPage } from './pages/ResetPasswordPage'
 export {
     default as authReducer,
     clearAuthError,
