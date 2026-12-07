@@ -2,6 +2,7 @@ import {createBrowserRouter} from 'react-router-dom'
 import AuthPage from '../features/auth/pages/AuthPage'
 import AuthCallbackPage from '../features/auth/pages/AuthCallbackPage'
 import ForgotPasswordPage from '../features/auth/pages/ForgotPasswordPage'
+import ResetPasswordPage from '../features/auth/pages/ResetPasswordPage'
 import RequireAuth from '../features/auth/components/RequireAuth'
 import AuthLayout from '../layouts/AuthLayout'
 import MainLayout from '../layouts/MainLayout'
@@ -48,6 +49,10 @@ export const router = createBrowserRouter([
             {
                 path: '/auth/forgot-password',
                 element: <ForgotPasswordPage/>,
+            },
+            {
+                path: '/auth/reset-password',
+                element: <ResetPasswordPage/>,
             },
         ],
     },

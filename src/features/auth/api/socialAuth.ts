@@ -1,6 +1,8 @@
-import { createClient } from '@supabase/supabase-js'
 import type { Session } from '@supabase/supabase-js'
-import { env } from '../../../config/env'
+import {
+    SUPABASE_NOT_CONFIGURED_MESSAGE,
+    supabaseClient as socialAuthClient,
+} from '../../../services/supabase'
 import { authApi, AuthApiError, getAuthErrorMessage } from './authApi'
 import type {
     AuthSession,
@@ -9,6 +11,11 @@ import type {
 } from '../types/auth.types'
 
 const CALLBACK_PATH = '/auth/callback'
+const PROVIDER_LABELS: Record<SocialAuthProvider, string> = {
+    google: 'Google',
+    facebook: 'Facebook',
+    discord: 'Discord',
+}
 const REDIRECT_STORAGE_KEY = 'gamevault.auth.social-redirect'
 const SESSION_POLL_ATTEMPTS = 12
 const SESSION_POLL_INTERVAL_MS = 250
@@ -19,38 +26,6 @@ export class SocialAuthError extends Error {
         this.name = 'SocialAuthError'
     }
 }
-
-const isConfigured = () => {
-    if (!env.supabaseUrl || !env.supabaseAnonKey) {
-        return false
-    }
-
-    try {
-        new URL(env.supabaseUrl)
-        return true
-    } catch {
-        return false
-    }
-}
-
-const socialAuthClient = (() => {
-    if (!isConfigured()) {
-        return null
-    }
-
-    try {
-        return createClient(env.supabaseUrl, env.supabaseAnonKey, {
-            auth: {
-                flowType: 'pkce',
-                detectSessionInUrl: true,
-                persistSession: true,
-                autoRefreshToken: true,
-            },
-        })
-    } catch {
-        return null
-    }
-})()
 
 export const isSocialAuthConfigured = Boolean(socialAuthClient)
 
@@ -86,6 +61,15 @@ const getProvider = (session: Session): SocialAuthProvider => {
     return provider
 }
 
+const summarizeProviderError = (value: string) => {
+    const text = decodeURIComponent(value.replace(/\+/g, ' ')).trim()
+
+    return text.length > 160 ? `${text.slice(0, 157)}...` : text
+}
+
+const describeProviderError = (message: string) =>
+    message ? ` (${summarizeProviderError(message)})` : ''
+
 const readOAuthUrlError = () => {
     const searchParams = new URLSearchParams(window.location.search)
     const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''))
@@ -100,16 +84,14 @@ const readOAuthUrlError = () => {
 
 const waitForSession = async () => {
     if (!socialAuthClient) {
-        throw new SocialAuthError(
-            'Đăng nhập mạng xã hội chưa được cấu hình. Vui lòng thêm VITE_SUPABASE_URL và VITE_SUPABASE_ANON_KEY vào file .env.',
-        )
+        throw new SocialAuthError(SUPABASE_NOT_CONFIGURED_MESSAGE)
     }
 
     const oauthError = readOAuthUrlError()
 
     if (oauthError) {
         throw new SocialAuthError(
-            'Nhà cung cấp đã từ chối yêu cầu đăng nhập. Vui lòng thử lại.',
+            `Nhà cung cấp đã từ chối yêu cầu đăng nhập. Vui lòng thử lại.${describeProviderError(oauthError)}`,
         )
     }
 
@@ -118,7 +100,7 @@ const waitForSession = async () => {
 
         if (error) {
             throw new SocialAuthError(
-                'Không thể xác thực phiên đăng nhập mạng xã hội. Vui lòng thử lại.',
+                `Không thể xác thực phiên đăng nhập mạng xã hội. Vui lòng thử lại.${describeProviderError(error.message)}`,
             )
         }
 
@@ -179,10 +161,6 @@ const readProfile = async (): Promise<SocialAuthProfile> => {
 
 let completionPromise: Promise<AuthSession> | null = null
 
-/**
- * Completes a pending OAuth callback. The module-level promise deduplicates the
- * exchange when React StrictMode mounts the callback page twice in development.
- */
 export const completeSocialAuth = () => {
     if (!completionPromise) {
         completionPromise = readProfile()
@@ -201,9 +179,7 @@ export const startSocialAuth = async (
     redirectPath = '/',
 ) => {
     if (!socialAuthClient) {
-        throw new SocialAuthError(
-            'Đăng nhập mạng xã hội chưa được cấu hình. Vui lòng thêm VITE_SUPABASE_URL và VITE_SUPABASE_ANON_KEY vào file .env.',
-        )
+        throw new SocialAuthError(SUPABASE_NOT_CONFIGURED_MESSAGE)
     }
 
     sessionStorage.setItem(REDIRECT_STORAGE_KEY, toSafeRedirectPath(redirectPath))
@@ -221,7 +197,7 @@ export const startSocialAuth = async (
     if (error) {
         sessionStorage.removeItem(REDIRECT_STORAGE_KEY)
         throw new SocialAuthError(
-            'Không thể bắt đầu đăng nhập mạng xã hội. Vui lòng thử lại.',
+            `Không thể bắt đầu đăng nhập bằng ${PROVIDER_LABELS[provider]}. ${error.message}`,
         )
     }
 }

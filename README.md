@@ -132,6 +132,12 @@ Restart `pnpm dev` after changing `.env`.
 - Logging out clears both the app session and the Supabase session.
 - If a provider does not return an email address, the login is rejected with a
   message asking the user to grant email access.
+- Start-up and callback failures show the reason Supabase/the provider returned,
+  so a provider that only exists in the UI is easy to spot. `Unsupported
+  provider: provider is not enabled` means that provider is still off (or has no
+  client ID/secret) in **Authentication -> Sign In / Providers** for this project;
+  the provider can work for one provider and not another because each one is
+  enabled separately.
 
 Run the mock API while testing so social profiles can be created:
 
@@ -139,3 +145,41 @@ Run the mock API while testing so social profiles can be created:
 pnpm api
 pnpm dev
 ```
+
+## Password recovery (reset link)
+
+The forgot-password screen sends a Supabase recovery email, and the reset link
+lands on `/auth/reset-password`:
+
+1. `/auth/forgot-password` checks the address against the mock user store, then
+   calls `supabase.auth.resetPasswordForEmail`.
+2. Supabase sends the recovery email. Its link redirects to
+   `http://localhost:5173/auth/reset-password`.
+3. `ResetPasswordPage` reads the recovery session Supabase creates from the link
+   and shows the new-password form.
+4. Submitting calls `supabase.auth.updateUser({ password })` and mirrors the new
+   password into `data/db.json`, so email/password login uses it right away.
+
+### Required Supabase settings
+
+Add the reset URL to **Authentication -> URL Configuration -> Redirect URLs**:
+
+```text
+http://localhost:5173/auth/reset-password
+https://your-production-domain.com/auth/reset-password
+```
+
+Make sure the email provider (and an SMTP server for production) is enabled
+under **Authentication -> Sign In / Providers -> Email**, and that
+**Authentication -> Email Templates -> Reset password** contains a link that
+uses `{{ .ConfirmationURL }}`.
+
+Supabase only sends the recovery email for addresses that exist as a user in
+that Supabase project. Accounts created through social sign-in already do. For
+the seeded mock accounts in `data/db.json`, add the matching user in
+**Authentication -> Users** (or sign in once with an OAuth provider using that
+email) before testing the reset link.
+
+The flow uses PKCE, so the recovery link must be opened in the same browser that
+requested it. Opening it elsewhere shows an "expired link" message with a link
+to request a new one.
