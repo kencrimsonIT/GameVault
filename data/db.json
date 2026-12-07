@@ -112,7 +112,35 @@
       "lastLoginIp": "",
       "status": "active",
       "createdAt": "2026-11-26T08:56:55.917Z",
-      "updatedAt": "2026-11-26T08:56:55.917Z"
+      "updatedAt": "2026-12-07T08:46:38.423Z"
+    },
+    {
+      "id": 5,
+      "userCode": "VAULT-33559",
+      "fullName": "Tống Duy Kiên",
+      "displayName": "Tống Duy Kiên",
+      "gamertag": "Tong_Duy_Kien_5",
+      "gamertagVerified": false,
+      "email": "tongduykien6a1@gmail.com",
+      "password": "",
+      "phone": "",
+      "avatar": "https://lh3.googleusercontent.com/a/ACg8ocKAiFC88Z0h-tCtzS6YNutbD5SBDmv9g8VT7xrsZ-kvAwg1S2ORfQ=s96-c",
+      "country": "VN",
+      "currency": "VND",
+      "role": "user",
+      "rank": "ROOKIE",
+      "isVerified": true,
+      "walletBalance": 0,
+      "rewardPoints": 0,
+      "ownedKeysCount": 0,
+      "wishlist": [],
+      "authProviders": [
+        "google"
+      ],
+      "lastLoginIp": "",
+      "status": "active",
+      "createdAt": "2026-12-07T08:49:38.646Z",
+      "updatedAt": "2026-12-07T08:49:38.646Z"
     }
   ],
   "games": [
