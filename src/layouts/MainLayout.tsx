@@ -2,17 +2,12 @@ import { ShoppingCart, User } from "lucide-react";
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { selectCartCount } from "../features/cart";
 import { useAppSelector } from "../store/hooks";
+import { Outlet } from "react-router-dom";
+import Footer from "../components/Footer";
+import MainHeader from "../components/MainHeader";
 import styles from "./MainLayout.module.scss";
 
-const navLinks = [
-  { label: "Trang chủ", to: "/" },
-  { label: "Games", to: "/games" },
-  { label: "Wishlist", to: "/wishlist" },
-];
-
 export default function MainLayout() {
-  const cartCount = useAppSelector(selectCartCount);
-
   return (
     <div className={styles.page}>
       <header className={styles.header}>
@@ -52,15 +47,13 @@ export default function MainLayout() {
           </div>
         </div>
       </header>
+      <MainHeader sticky />
 
       <main className={styles.main}>
         <Outlet />
       </main>
 
-      <footer className={styles.footer}>
-        <span>GameVault</span>
-        <span>© {new Date().getFullYear()} GameVault. Mọi quyền được bảo lưu.</span>
-      </footer>
+      <Footer />
     </div>
   );
 }

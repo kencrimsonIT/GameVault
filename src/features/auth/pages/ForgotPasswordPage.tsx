@@ -13,7 +13,10 @@ import {
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link } from 'react-router-dom'
-import { authApi, getAuthErrorMessage } from '../api/authApi'
+import {
+    getPasswordRecoveryErrorMessage,
+    requestPasswordRecovery,
+} from '../api/passwordRecovery'
 import { forgotPasswordSchema } from '../validation'
 import type { ForgotPasswordFormValues } from '../validation'
 import formStyles from '../components/AuthForm.module.scss'
@@ -40,10 +43,10 @@ const ForgotPasswordPage = () => {
         setError(null)
 
         try {
-            await authApi.requestPasswordReset(values)
+            await requestPasswordRecovery(values)
             setIsSent(true)
         } catch (requestError) {
-            setError(getAuthErrorMessage(requestError))
+            setError(getPasswordRecoveryErrorMessage(requestError))
         }
     })
 

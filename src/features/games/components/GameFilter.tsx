@@ -1,5 +1,4 @@
 import {useState} from "react";
-import {ChevronDown, SlidersHorizontal} from "lucide-react";
 import type {GameFilters} from "../types/game.types.ts";
 import {priceRangeOptions} from "../utils/filterGames.ts";
 import styles from "./GameFilter.module.scss";
@@ -55,10 +54,7 @@ export default function GameFilter({options, filters, activeCount, onChange, onR
     return (
         <aside className={styles.panel}>
             <div className={styles.header}>
-                <h2 className={styles.heading}>
-                    <SlidersHorizontal size={16}/>
-                    Bộ lọc
-                </h2>
+                <h2 className={styles.heading}>Bộ lọc</h2>
                 <div className={styles.actions}>
                     {activeCount > 0 && (
                         <button type="button" className={styles.reset} onClick={onReset}>
@@ -72,8 +68,7 @@ export default function GameFilter({options, filters, activeCount, onChange, onR
                         aria-controls="game-filter-groups"
                         onClick={() => setIsOpen(!isOpen)}
                     >
-                        {isOpen ? 'Ẩn' : 'Hiện'}
-                        <ChevronDown size={16} className={isOpen ? styles.chevronOpen : undefined}/>
+                        {isOpen ? 'Ẩn bộ lọc' : 'Hiện bộ lọc'}
                     </button>
                 </div>
             </div>
@@ -109,7 +104,7 @@ export default function GameFilter({options, filters, activeCount, onChange, onR
                             {option.label}
                         </label>
                     ))}
-                    <label className={`${styles.option} ${styles.highlight}`}>
+                    <label className={styles.option}>
                         <input
                             type="checkbox"
                             checked={filters.onSaleOnly}
