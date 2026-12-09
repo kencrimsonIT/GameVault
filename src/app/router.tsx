@@ -12,6 +12,7 @@ import NotFoundPage from '../pages/NotFoundPage'
 import GameListPage from '../features/games/pages/GameListPage'
 import GameDetailPage from '../features/games/pages/GameDetailPage'
 import WishlistPage from '../features/wishlist/pages/WishlistPage'
+import CartPage from '../features/cart/pages/CartPage'
 
 export const router = createBrowserRouter([
     {
@@ -32,6 +33,10 @@ export const router = createBrowserRouter([
             {
                 path: '/wishlist',
                 element: <WishlistPage/>,
+            },
+            {
+                path: '/cart',
+                element: <CartPage/>,
             },
         ],
     },
