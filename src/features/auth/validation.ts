@@ -39,3 +39,15 @@ export const forgotPasswordSchema = z.object({
 })
 
 export type ForgotPasswordFormValues = z.infer<typeof forgotPasswordSchema>
+
+export const resetPasswordSchema = z
+    .object({
+        password: z.string().min(8, 'Mật khẩu phải có ít nhất 8 ký tự'),
+        confirmPassword: z.string().min(1, 'Vui lòng xác nhận mật khẩu'),
+    })
+    .refine((values) => values.password === values.confirmPassword, {
+        message: 'Mật khẩu xác nhận không khớp',
+        path: ['confirmPassword'],
+    })
+
+export type ResetPasswordFormValues = z.infer<typeof resetPasswordSchema>

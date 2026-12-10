@@ -13,7 +13,10 @@ import {
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link } from 'react-router-dom'
-import { authApi, getAuthErrorMessage } from '../api/authApi'
+import {
+    getPasswordRecoveryErrorMessage,
+    requestPasswordRecovery,
+} from '../api/passwordRecovery'
 import { forgotPasswordSchema } from '../validation'
 import type { ForgotPasswordFormValues } from '../validation'
 import formStyles from '../components/AuthForm.module.scss'
@@ -40,10 +43,10 @@ const ForgotPasswordPage = () => {
         setError(null)
 
         try {
-            await authApi.requestPasswordReset(values)
+            await requestPasswordRecovery(values)
             setIsSent(true)
         } catch (requestError) {
-            setError(getAuthErrorMessage(requestError))
+            setError(getPasswordRecoveryErrorMessage(requestError))
         }
     })
 
@@ -56,10 +59,6 @@ const ForgotPasswordPage = () => {
 
             <div className={styles.header}>
                 <h1 className={styles.title}>Khôi phục mật khẩu</h1>
-                <p className={styles.subtitle}>
-                    Nhập địa chỉ email liên kết với tài khoản GameVault của bạn. Chúng tôi sẽ gửi
-                    một liên kết bảo mật để đặt lại mật khẩu.
-                </p>
             </div>
 
             {isSent && (
@@ -119,17 +118,6 @@ const ForgotPasswordPage = () => {
                     )}
                 </button>
             </form>
-
-            <div className={styles.meta}>
-                <span className={styles.metaItem}>
-                    <ShieldCheck size={16} aria-hidden="true"/>
-                    Bảo mật 256-bit
-                </span>
-                <span className={styles.metaItem}>
-                    <Timer size={16} aria-hidden="true"/>
-                    Hết hạn trong 15 phút
-                </span>
-            </div>
 
             <div className={styles.footer}>
                 <Link className={styles.backLink} to="/auth">
