@@ -107,12 +107,13 @@
       "ownedKeysCount": 0,
       "wishlist": [],
       "authProviders": [
-        "google"
+        "google",
+        "discord"
       ],
       "lastLoginIp": "",
       "status": "active",
       "createdAt": "2026-11-26T08:56:55.917Z",
-      "updatedAt": "2026-12-07T08:46:38.423Z"
+      "updatedAt": "2026-12-10T07:53:14.254Z"
     },
     {
       "id": 5,
@@ -141,6 +142,34 @@
       "status": "active",
       "createdAt": "2026-12-07T08:49:38.646Z",
       "updatedAt": "2026-12-07T08:49:38.646Z"
+    },
+    {
+      "id": 6,
+      "userCode": "VAULT-48062",
+      "fullName": "King Tong",
+      "displayName": "King Tong",
+      "gamertag": "King_Tong_6",
+      "gamertagVerified": false,
+      "email": "kenttong2004@gmail.com",
+      "password": "",
+      "phone": "",
+      "avatar": "https://lh3.googleusercontent.com/a/ACg8ocLcdN6HEMxq33np_L8xRWw1jayKRNkoxGwmjUOz9_4qXb5U4FI=s96-c",
+      "country": "VN",
+      "currency": "VND",
+      "role": "user",
+      "rank": "ROOKIE",
+      "isVerified": true,
+      "walletBalance": 0,
+      "rewardPoints": 0,
+      "ownedKeysCount": 0,
+      "wishlist": [],
+      "authProviders": [
+        "google"
+      ],
+      "lastLoginIp": "",
+      "status": "active",
+      "createdAt": "2026-12-10T07:10:59.938Z",
+      "updatedAt": "2026-12-10T07:10:59.938Z"
     }
   ],
   "games": [

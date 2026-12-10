@@ -144,9 +144,6 @@ const ResetPasswordPage = () => {
 
         return (
             <>
-                <p className={styles.account}>
-                    Đặt lại mật khẩu cho <strong>{email}</strong>
-                </p>
 
                 <form className={formStyles.form} onSubmit={onSubmit} noValidate>
                     {submitError && (

@@ -182,7 +182,7 @@ const RegisterForm = () => {
             </div>
 
             <button className={styles.submit} type="submit" disabled={isPending}>
-                <span>{isPending ? 'Đang tạo tài khoản...' : 'Tạo tài khoản GameVault'}</span>
+                <span>{isPending ? 'Đang tạo tài khoản...' : 'Tạo tài khoản'}</span>
                 {isPending ? (
                     <Loader2 className={styles.spinner} size={18} aria-hidden="true"/>
                 ) : (

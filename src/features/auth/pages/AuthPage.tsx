@@ -42,11 +42,6 @@ const AuthPage = () => {
                 <h1 className={styles.title}>
                     {isLogin ? 'Chào mừng trở lại' : 'Tạo tài khoản mới'}
                 </h1>
-                <p className={styles.subtitle}>
-                    {isLogin
-                        ? 'Truy cập vào kho game kỹ thuật số của bạn trên GameVault'
-                        : 'Tham gia hệ sinh thái game bản quyền hiệu suất cao GameVault'}
-                </p>
             </div>
 
             <div className={styles.tabs} role="tablist" aria-label="Đăng nhập hoặc đăng ký">
@@ -91,18 +86,6 @@ const AuthPage = () => {
             </div>
 
             <SocialAuthButtons redirectPath={from}/>
-
-            <p className={styles.terms}>
-                Bằng việc tiếp tục, bạn đồng ý với{' '}
-                <a className={styles.termsLink} href="#">
-                    Điều khoản dịch vụ
-                </a>{' '}
-                và{' '}
-                <a className={styles.termsLink} href="#">
-                    Chính sách bảo mật
-                </a>
-                .
-            </p>
         </div>
     )
 }
