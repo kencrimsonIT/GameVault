@@ -13,6 +13,7 @@ import GameListPage from '../features/games/pages/GameListPage'
 import GameDetailPage from '../features/games/pages/GameDetailPage'
 import WishlistPage from '../features/wishlist/pages/WishlistPage'
 import CartPage from '../features/cart/pages/CartPage'
+import ProfilePage from '../features/profile/pages/ProfilePage'
 
 export const router = createBrowserRouter([
     {
@@ -37,6 +38,15 @@ export const router = createBrowserRouter([
             {
                 path: '/cart',
                 element: <CartPage/>,
+            },
+            {
+                element: <RequireAuth/>,
+                children: [
+                    {
+                        path: '/profile',
+                        element: <ProfilePage/>,
+                    },
+                ],
             },
         ],
     },
