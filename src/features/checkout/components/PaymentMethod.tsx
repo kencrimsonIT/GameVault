@@ -2,7 +2,7 @@ import { CreditCard, QrCode } from "lucide-react";
 import { useFormContext, useWatch } from "react-hook-form";
 import { PAYMENT_METHODS } from "../constants/checkout.constants";
 import type { CheckoutFormValues } from "../schemas/checkout.schema";
-import styles from "./PaymentMethodCard.module.scss";
+import styles from "./PaymentMethod.module.scss";
 
 export default function PaymentMethod() {
   const { register, control } = useFormContext<CheckoutFormValues>();
