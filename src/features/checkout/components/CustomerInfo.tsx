@@ -1,7 +1,7 @@
 import { Mail, MailCheck } from "lucide-react";
 import { useFormContext } from "react-hook-form";
 import type { CheckoutFormValues } from "../schemas/checkout.schema";
-import styles from "./.module.scss";
+import styles from "./CustomerInfo.module.scss";
 
 export default function CustomerInfo() {
   const {
