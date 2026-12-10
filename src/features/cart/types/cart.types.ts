@@ -5,6 +5,8 @@ export type CartItem = {
   cover: string;
   price: number;
   originalPrice: number;
+  platform?: string;
+  edition?: string;
 };
 
 export type CartState = {
