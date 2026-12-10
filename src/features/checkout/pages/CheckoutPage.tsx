@@ -6,15 +6,15 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "../../../store/hooks";
 import { formatCurrency } from "../../../utils/formatCurrency";
 import { clearCart, selectCartItems, selectCartTotal } from "../../cart";
+import { addOrder, createOrder } from "../../orders";
 import { selectProfile } from "../../profile";
 import CustomerInfo from "../components/CustomerInfo";
 import OrderSummary from "../components/OrderSummary";
 import PaymentMethod from "../components/PaymentMethod";
-import { findCoupon } from "../constants/checkout.constants";
+import { PAYMENT_METHODS, findCoupon } from "../constants/checkout.constants";
 import { checkoutSchema } from "../schemas/checkout.schema";
 import type { CheckoutFormValues } from "../schemas/checkout.schema";
-import type { Coupon, Order } from "../types/checkout.types";
-import { generateOrderCode } from "../utils/generateOrderCode";
+import type { Coupon } from "../types/checkout.types";
 import styles from "./CheckoutPage.module.scss";
 
 export default function CheckoutPage() {
@@ -53,17 +53,21 @@ export default function CheckoutPage() {
   }
 
   function onSubmit(values: CheckoutFormValues) {
-    const order: Order = {
-      code: generateOrderCode(),
-      email: values.email,
-      method: values.method,
-      total,
-      items,
-      createdAt: new Date().toISOString(),
-    };
+    const method = PAYMENT_METHODS.find((item) => item.id === values.method);
 
+    const order = createOrder({
+      items,
+      email: values.email,
+      paymentMethod: { id: values.method, name: method?.name ?? values.method },
+      subtotal,
+      discount,
+      total,
+      couponCode: coupon?.code,
+    });
+
+    dispatch(addOrder(order));
     dispatch(clearCart());
-    navigate("/checkout/success", { state: { order }, replace: true });
+    navigate(`/orders/${order.code}`, { replace: true });
   }
 
   if (items.length === 0) {

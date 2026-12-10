@@ -14,8 +14,9 @@ import NotFoundPage from '../pages/NotFoundPage'
 import GameListPage from '../features/games/pages/GameListPage'
 import GameDetailPage from '../features/games/pages/GameDetailPage'
 import WishlistPage from '../features/wishlist/pages/WishlistPage'
-import CartPage from '../features/cart/pages/CartPage'
-import ProfilePage from '../features/profile/pages/ProfilePage'
+import {CheckoutPage} from '../features/checkout'
+import CheckoutLayout from '../layouts/CheckoutLayout'
+import {OrderDetailPage} from '../features/orders'
 
 export const router = createBrowserRouter([
     {
@@ -42,6 +43,10 @@ export const router = createBrowserRouter([
                 element: <CartPage/>,
             },
             {
+                path: '/orders/:code',
+                element: <OrderDetailPage/>,
+            },
+            {
                 element: <RequireAuth/>,
                 children: [
                     {
@@ -52,6 +57,15 @@ export const router = createBrowserRouter([
             },
         ],
     },
+    {
+        element: <CheckoutLayout/>,
+        children: [
+            {
+                path: '/checkout',
+                element: <CheckoutPage/>,
+            },
+        ],
+    },  
     {
         element: <AuthLayout/>,
         children: [
