@@ -1,5 +1,6 @@
-import {Search, ShoppingCart, Terminal, User} from 'lucide-react'
+import {Search, ShoppingCart, User} from 'lucide-react'
 import {Link, NavLink} from 'react-router-dom'
+import {selectIsAuthenticated} from '../features/auth'
 import {selectCartCount} from '../features/cart'
 import {useAppSelector} from '../store/hooks'
 import styles from './MainHeader.module.scss'
@@ -18,13 +19,13 @@ const navLinks = [
 
 const MainHeader = ({sticky = false, searchPlaceholder, searchShortcut}: MainHeaderProps) => {
     const cartCount = useAppSelector(selectCartCount)
+    const isAuthenticated = useAppSelector(selectIsAuthenticated)
 
     return (
         <header className={sticky ? `${styles.header} ${styles.headerSticky}` : styles.header}>
             <div className={styles.headerInner}>
                 <div className={styles.headerGroup}>
                     <Link className={styles.brand} to="/">
-                        <Terminal className={styles.brandIcon} size={24} aria-hidden="true"/>
                         <span>GameVault</span>
                     </Link>
 
@@ -67,7 +68,11 @@ const MainHeader = ({sticky = false, searchPlaceholder, searchShortcut}: MainHea
                             <ShoppingCart size={20} aria-hidden="true"/>
                             {cartCount > 0 && <span className={styles.cartBadge}>{cartCount}</span>}
                         </Link>
-                        <Link className={styles.iconButton} to="/auth" aria-label="Tài khoản">
+                        <Link
+                            className={styles.iconButton}
+                            to={isAuthenticated ? '/profile' : '/auth'}
+                            aria-label="Tài khoản"
+                        >
                             <User size={20} aria-hidden="true"/>
                         </Link>
                     </div>
