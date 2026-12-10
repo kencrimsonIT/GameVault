@@ -170,6 +170,34 @@
       "status": "active",
       "createdAt": "2026-12-10T07:10:59.938Z",
       "updatedAt": "2026-12-10T07:10:59.938Z"
+    },
+    {
+      "id": 7,
+      "userCode": "VAULT-56123",
+      "fullName": "Gay Lord",
+      "displayName": "Gay Lord",
+      "gamertag": "Gay_Lord_7",
+      "gamertagVerified": false,
+      "email": "gaylord67@gmail.com",
+      "password": "ImGay@67",
+      "phone": "",
+      "avatar": "",
+      "country": "VN",
+      "currency": "VND",
+      "role": "user",
+      "rank": "ROOKIE",
+      "isVerified": false,
+      "walletBalance": 0,
+      "rewardPoints": 0,
+      "ownedKeysCount": 0,
+      "wishlist": [],
+      "authProviders": [
+        "email"
+      ],
+      "lastLoginIp": "",
+      "status": "active",
+      "createdAt": "2026-12-10T15:12:49.366Z",
+      "updatedAt": "2026-12-10T15:12:49.366Z"
     }
   ],
   "games": [
