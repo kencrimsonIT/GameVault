@@ -1,4 +1,3 @@
-import type { Session } from '@supabase/supabase-js'
 import {
     SUPABASE_NOT_CONFIGURED_MESSAGE,
     supabaseClient as socialAuthClient,
@@ -17,6 +16,7 @@ const PROVIDER_LABELS: Record<SocialAuthProvider, string> = {
     discord: 'Discord',
 }
 const REDIRECT_STORAGE_KEY = 'gamevault.auth.social-redirect'
+const PROVIDER_STORAGE_KEY = 'gamevault.auth.social-provider';
 const SESSION_POLL_ATTEMPTS = 12
 const SESSION_POLL_INTERVAL_MS = 250
 
@@ -48,14 +48,12 @@ const readString = (value: unknown) => {
 const isSocialProvider = (value: unknown): value is SocialAuthProvider =>
     value === 'google' || value === 'facebook' || value === 'discord'
 
-const getProvider = (session: Session): SocialAuthProvider => {
-    const provider = [
-        session.user.app_metadata.provider,
-        ...(session.user.identities ?? []).map((identity) => identity.provider),
-    ].find(isSocialProvider)
+const consumeSelectedProvider = (): SocialAuthProvider => {
+    const provider = sessionStorage.getItem(PROVIDER_STORAGE_KEY)
+    sessionStorage.removeItem(PROVIDER_STORAGE_KEY)
 
-    if (!provider) {
-        throw new SocialAuthError('Nhà cung cấp đăng nhập này chưa được hỗ trợ.')
+    if (!isSocialProvider(provider)) {
+        throw new SocialAuthError('Không xác định được nhà cung cấp đăng nhập. Vui lòng thử lại.')
     }
 
     return provider
@@ -119,11 +117,11 @@ const waitForSession = async () => {
 }
 
 const readProfile = async (): Promise<SocialAuthProfile> => {
+    const provider = consumeSelectedProvider();
     const session = await waitForSession()
     const { user } = session
     const metadata = user.user_metadata ?? {}
     const identityData = user.identities?.[0]?.identity_data ?? {}
-    const provider = getProvider(session)
 
     const email =
         readString(user.email) ||
@@ -183,6 +181,7 @@ export const startSocialAuth = async (
     }
 
     sessionStorage.setItem(REDIRECT_STORAGE_KEY, toSafeRedirectPath(redirectPath))
+    sessionStorage.setItem(PROVIDER_STORAGE_KEY, provider)
 
     const { error } = await socialAuthClient.auth.signInWithOAuth({
         provider,
@@ -196,6 +195,7 @@ export const startSocialAuth = async (
 
     if (error) {
         sessionStorage.removeItem(REDIRECT_STORAGE_KEY)
+        sessionStorage.removeItem(PROVIDER_STORAGE_KEY)
         throw new SocialAuthError(
             `Không thể bắt đầu đăng nhập bằng ${PROVIDER_LABELS[provider]}. ${error.message}`,
         )
