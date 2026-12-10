@@ -1,0 +1,204 @@
+@use "../../../styles/variables" as *;
+
+.page {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 32px 1rem 64px;
+
+  @media (min-width: 768px) {
+    padding: 40px 2rem 80px;
+  }
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid $outline-variant;
+}
+
+.titleGroup {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.lockBox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border: 1px solid $outline-variant;
+  border-radius: 4px;
+  background-color: $surface-container-low;
+  color: $primary-container;
+}
+
+.title {
+  margin: 0 0 4px;
+  font-family: $font-display;
+  font-size: 32px;
+  font-weight: 600;
+  color: $on-surface;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: $on-surface-variant;
+}
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border: 1px solid $outline-variant;
+  border-radius: 4px;
+  background-color: $surface-container-low;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: $primary-container;
+}
+
+.liveDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: $primary-container;
+}
+
+.layout {
+  display: grid;
+  gap: 24px;
+
+  @media (min-width: 1024px) {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.terms {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.termsLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: $on-surface-variant;
+  cursor: pointer;
+
+  a {
+    color: $on-surface;
+    text-decoration: underline;
+  }
+}
+
+.checkbox {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  accent-color: $primary-container;
+  cursor: pointer;
+}
+
+.error {
+  margin: 0;
+  font-size: 13px;
+  color: $error;
+}
+
+.submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 64px;
+  border: none;
+  border-radius: 2px;
+  background-color: $primary-container;
+  font-family: $font-display;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $on-primary-fixed;
+  cursor: pointer;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+.shield {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: $on-surface-variant;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 96px 1rem;
+  text-align: center;
+}
+
+.emptyIcon {
+  color: $outline-variant;
+}
+
+.emptyTitle {
+  margin: 0;
+  font-family: $font-display;
+  font-size: 26px;
+  color: $on-surface;
+}
+
+.emptyText {
+  margin: 0 0 12px;
+  color: $on-surface-variant;
+}
+
+.emptyButton {
+  padding: 12px 24px;
+  border-radius: 4px;
+  background-color: $primary-container;
+  font-family: $font-display;
+  font-weight: 700;
+  color: $on-primary-fixed;
+  text-decoration: none;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}

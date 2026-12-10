@@ -2,6 +2,8 @@ import {createBrowserRouter} from 'react-router-dom'
 import AuthPage from '../features/auth/pages/AuthPage'
 import ForgotPasswordPage from '../features/auth/pages/ForgotPasswordPage'
 import RequireAuth from '../features/auth/components/RequireAuth'
+import {CartPage} from '../features/cart'
+import {ProfilePage} from '../features/profile'
 import AuthLayout from '../layouts/AuthLayout'
 import MainLayout from '../layouts/MainLayout'
 import ForbiddenPage from '../pages/ForbiddenPage'
@@ -17,6 +19,14 @@ export const router = createBrowserRouter([
             {
                 path: '/',
                 element: <HomePage/>,
+            },
+            {
+                path: '/cart',
+                element: <CartPage/>,
+            },
+            {
+                path: '/profile',
+                element: <ProfilePage/>,
             },
         ],
     },
