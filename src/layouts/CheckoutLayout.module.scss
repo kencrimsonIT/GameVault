@@ -1,0 +1,26 @@
+@use "../styles/variables" as *;
+
+:global(body) {
+  margin: 0;
+  background-color: $background;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: $background;
+  color: $on-surface;
+  font-family: $font-body;
+  -webkit-font-smoothing: antialiased;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+}
+
+.main {
+  flex: 1;
+}
