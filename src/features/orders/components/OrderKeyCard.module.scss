@@ -1,0 +1,165 @@
+@use "../../../styles/variables" as *;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid $outline-variant;
+  border-radius: 4px;
+  background-color: $surface-container-low;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.game {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.cover {
+  flex-shrink: 0;
+  width: 70px;
+  height: 96px;
+  border: 1px solid $outline-variant;
+  border-radius: 4px;
+  background-color: $surface-container-high;
+  object-fit: cover;
+}
+
+.gameInfo {
+  min-width: 0;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.platform {
+  padding: 2px 8px;
+  border: 1px solid $outline-variant;
+  border-radius: 2px;
+  background-color: $surface-container-high;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $on-surface;
+}
+
+.region {
+  font-size: 13px;
+  color: $on-surface-variant;
+}
+
+.title {
+  margin: 0 0 4px;
+  font-family: $font-display;
+  font-size: 20px;
+  font-weight: 600;
+  color: $on-surface;
+}
+
+.edition {
+  margin: 0;
+  font-size: 14px;
+  color: $on-surface-variant;
+}
+
+.keyBox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 10px 10px 20px;
+  border: 1px solid $outline-variant;
+  border-radius: 4px;
+  background-color: $surface-container-lowest;
+}
+
+.keyCode {
+  font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: $primary-container;
+}
+
+.copyButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid $outline-variant;
+  border-radius: 2px;
+  background-color: $surface-container-high;
+  font-family: $font-display;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: $on-surface;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+
+  &:hover {
+    border-color: $primary-container;
+    color: $primary-container;
+  }
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid $outline-variant;
+  font-size: 14px;
+}
+
+.note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: $on-surface-variant;
+
+  svg {
+    flex-shrink: 0;
+    color: $primary-container;
+  }
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: $font-display;
+  font-size: 13px;
+  font-weight: 600;
+  color: $on-surface;
+  text-decoration: none;
+
+  &:hover {
+    color: $primary-container;
+  }
+}
