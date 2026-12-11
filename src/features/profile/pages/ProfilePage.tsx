@@ -2,6 +2,7 @@ import { useSearchParams } from "react-router-dom";
 import { selectCartCount, selectCartTotal } from "../../cart";
 import { useAppDispatch, useAppSelector } from "../../../store/hooks";
 import ChangePasswordForm from "../components/ChangePasswordForm";
+import LogoutButton from "../components/LogoutButton";
 import ProfileActivity from "../components/ProfileActivity";
 import ProfileForm from "../components/ProfileForm";
 import ProfileHeader from "../components/ProfileHeader";
@@ -47,6 +48,7 @@ export default function ProfilePage() {
         <div className={styles.sidebar}>
           <ProfileTabs active={activeTab} onChange={(tab) => setSearchParams({ tab })} />
           <ProfileActivity cartCount={cartCount} cartTotal={cartTotal} />
+          <LogoutButton />
         </div>
 
         <div className={styles.content}>
