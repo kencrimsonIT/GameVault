@@ -14,16 +14,16 @@ export default function ProfileActivity({ cartCount, cartTotal }: Props) {
       <h2 className={styles.title}>Hoạt động</h2>
 
       <div className={styles.tile}>
-        <ShoppingCart className={styles.icon} size={22} aria-hidden="true" />
-        <div>
+        <ShoppingCart className={styles.icon} size={20} aria-hidden="true" />
+        <div className={styles.body}>
           <p className={styles.label}>Game trong giỏ hàng</p>
           <strong className={styles.value}>{cartCount}</strong>
         </div>
       </div>
 
       <div className={styles.tile}>
-        <Wallet className={styles.icon} size={22} aria-hidden="true" />
-        <div>
+        <Wallet className={styles.icon} size={20} aria-hidden="true" />
+        <div className={styles.body}>
           <p className={styles.label}>Giá trị giỏ hàng</p>
           <strong className={styles.value}>{formatCurrency(cartTotal)}</strong>
         </div>

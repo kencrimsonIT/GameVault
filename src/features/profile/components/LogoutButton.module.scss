@@ -1,0 +1,32 @@
+@use "../../../styles/variables" as *;
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid $error;
+  border-radius: 12px;
+  background-color: transparent;
+  font-family: $font-display;
+  font-size: 15px;
+  font-weight: 600;
+  color: $error;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    opacity 0.2s;
+
+  &:hover:not(:disabled) {
+    background-color: $error;
+    color: $background;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}

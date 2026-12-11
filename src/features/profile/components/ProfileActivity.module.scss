@@ -1,65 +1,86 @@
 @use "../../../styles/variables" as *;
 
-.stats {
+.activity {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 24px;
+  gap: 12px;
+  padding: 20px;
   border: 1px solid $outline-variant;
   border-radius: 12px;
-  background-color: $surface-container;
+  background-color: $surface-container-low;
 }
 
 .title {
-  margin: 0 0 4px;
+  margin: 0 0 2px;
   font-family: $font-display;
-  font-size: 20px;
+  font-size: 13px;
   font-weight: 600;
-  color: $on-surface;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $on-surface-variant;
 }
 
 .tile {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 14px;
+  gap: 12px;
+  padding: 12px;
   border-radius: 8px;
-  background-color: $surface-container-low;
+  background-color: $surface-container;
 }
 
 .icon {
+  display: grid;
   flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba($primary-container, 0.1);
   color: $primary-container;
 }
 
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
 .label {
-  margin: 0 0 2px;
-  font-size: 13px;
+  margin: 0;
+  font-size: 12px;
   color: $on-surface-variant;
 }
 
 .value {
   font-family: $font-display;
-  font-size: 20px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
   color: $on-surface;
 }
 
 .link {
   margin-top: 4px;
   padding: 12px;
-  border: 1px solid $primary-container;
   border-radius: 8px;
+  background-color: $primary-container;
   font-family: $font-display;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
   text-align: center;
-  color: $primary-container;
+  color: $on-primary-fixed;
   text-decoration: none;
   transition:
-    background-color 0.2s,
-    color 0.2s;
+    opacity 0.2s,
+    transform 0.2s;
 
   &:hover {
-    background-color: $primary-container;
-    color: $on-primary-fixed;
+    opacity: 0.9;
+  }
+
+  &:active {
+    transform: translateY(1px);
   }
 }
