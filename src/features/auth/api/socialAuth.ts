@@ -12,7 +12,6 @@ import type {
 const CALLBACK_PATH = '/auth/callback'
 const PROVIDER_LABELS: Record<SocialAuthProvider, string> = {
     google: 'Google',
-    facebook: 'Facebook',
     discord: 'Discord',
 }
 const REDIRECT_STORAGE_KEY = 'gamevault.auth.social-redirect'
@@ -46,7 +45,7 @@ const readString = (value: unknown) => {
 }
 
 const isSocialProvider = (value: unknown): value is SocialAuthProvider =>
-    value === 'google' || value === 'facebook' || value === 'discord'
+    value === 'google' || value === 'discord'
 
 const consumeSelectedProvider = (): SocialAuthProvider => {
     const provider = sessionStorage.getItem(PROVIDER_STORAGE_KEY)
