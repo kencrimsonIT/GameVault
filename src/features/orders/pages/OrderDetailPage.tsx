@@ -78,7 +78,7 @@ export default function OrderDetailPage() {
           <OrderPaymentSummary order={order} />
 
           <div className={styles.actions}>
-            <Link className={styles.secondaryButton} to="/profile">
+            <Link className={styles.secondaryButton} to="/profile?tab=library">
               Xem trong Tài khoản & Đơn hàng
             </Link>
             <Link className={styles.primaryButton} to="/games">

@@ -1,0 +1,56 @@
+@use "../../../styles/variables" as *;
+
+.tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid $outline-variant;
+  border-radius: 12px;
+  background-color: $surface-container-low;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  font-family: $font-display;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  color: $on-surface-variant;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+
+  &:hover {
+    background-color: $surface-container-high;
+    color: $on-surface;
+  }
+}
+
+.tabActive {
+  border-color: $primary-container;
+  background-color: rgba($primary-container, 0.08);
+  color: $primary-container;
+
+  &:hover {
+    background-color: rgba($primary-container, 0.08);
+    color: $primary-container;
+  }
+}
+
+.label {
+  flex: 1;
+}
+
+.chevron {
+  flex-shrink: 0;
+}
