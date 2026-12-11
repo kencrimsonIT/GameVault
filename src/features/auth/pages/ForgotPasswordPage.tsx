@@ -6,9 +6,7 @@ import {
     Loader2,
     LockKeyhole,
     Mail,
-    Send,
-    ShieldCheck,
-    Timer,
+    Send
 } from 'lucide-react'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
