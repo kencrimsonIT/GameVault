@@ -1,8 +1,14 @@
+import { useSearchParams } from "react-router-dom";
 import { selectCartCount, selectCartTotal } from "../../cart";
 import { useAppDispatch, useAppSelector } from "../../../store/hooks";
+import ChangePasswordForm from "../components/ChangePasswordForm";
+import ProfileActivity from "../components/ProfileActivity";
 import ProfileForm from "../components/ProfileForm";
 import ProfileHeader from "../components/ProfileHeader";
-import ProfileStats from "../components/ProfileActivity";
+import ProfileLibrary from "../components/ProfileLibrary";
+import ProfileTabs from "../components/ProfileTabs";
+import { isProfileTab } from "../constants/profileTabs.ts";
+import type { ProfileTabId } from "../constants/profileTabs.ts";
 import type { ProfileFormValues } from "../schemas/profile.schema";
 import { selectProfile, updateProfile } from "../slices/profileSlice";
 import styles from "./ProfilePage.module.scss";
@@ -12,6 +18,10 @@ export default function ProfilePage() {
   const profile = useAppSelector(selectProfile);
   const cartCount = useAppSelector(selectCartCount);
   const cartTotal = useAppSelector(selectCartTotal);
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const tabParam = searchParams.get("tab");
+  const activeTab: ProfileTabId = isProfileTab(tabParam) ? tabParam : "info";
 
   const formValues: ProfileFormValues = {
     displayName: profile.displayName,
@@ -34,8 +44,16 @@ export default function ProfilePage() {
       />
 
       <div className={styles.layout}>
-        <ProfileForm defaultValues={formValues} onSave={handleSave} />
-        <ProfileStats cartCount={cartCount} cartTotal={cartTotal} />
+        <div className={styles.sidebar}>
+          <ProfileTabs active={activeTab} onChange={(tab) => setSearchParams({ tab })} />
+          <ProfileActivity cartCount={cartCount} cartTotal={cartTotal} />
+        </div>
+
+        <div className={styles.content}>
+          {activeTab === "info" && <ProfileForm defaultValues={formValues} onSave={handleSave} />}
+          {activeTab === "library" && <ProfileLibrary />}
+          {activeTab === "security" && <ChangePasswordForm />}
+        </div>
       </div>
     </section>
   );

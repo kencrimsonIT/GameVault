@@ -25,3 +25,9 @@ export type Order = {
 export type OrderState = {
   orders: Order[];
 };
+
+export type LibraryEntry = {
+  item: OrderItem;
+  orderCode: string;
+  purchasedAt: string;
+};
