@@ -1,4 +1,4 @@
-import {SiDiscord, SiFacebook, SiGoogle} from '@icons-pack/react-simple-icons'
+import {SiDiscord, SiGoogle} from '@icons-pack/react-simple-icons'
 import {AlertCircle, Loader2} from 'lucide-react'
 import {useState} from 'react'
 import {
@@ -18,7 +18,6 @@ const providers: {
     icon: typeof SiGoogle
 }[] = [
     {id: 'google', label: 'Google', icon: SiGoogle},
-    {id: 'facebook', label: 'Facebook', icon: SiFacebook},
     {id: 'discord', label: 'Discord', icon: SiDiscord},
 ]
 

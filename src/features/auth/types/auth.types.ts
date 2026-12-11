@@ -2,7 +2,7 @@ export type UserRole = 'user' | 'admin'
 
 export type UserStatus = 'active' | 'suspended'
 
-export type SocialAuthProvider = 'google' | 'facebook' | 'discord'
+export type SocialAuthProvider = 'google' | 'discord'
 
 export type AuthProvider = 'email' | 'steam' | SocialAuthProvider
 
