@@ -28,8 +28,8 @@ const LoginForm = ({ onSwitchToRegister }: LoginFormProps) => {
     } = useForm<LoginFormValues>({
         resolver: zodResolver(loginSchema),
         defaultValues: {
-            email: 'commander@gamevault.io',
-            password: 'Vault@Commander24!',
+            email: '',
+            password: '',
             rememberMe: true,
         },
     })
@@ -47,7 +47,7 @@ const LoginForm = ({ onSwitchToRegister }: LoginFormProps) => {
     })
 
     return (
-        <form className={styles.form} onSubmit={onSubmit} noValidate>
+        <form className={styles.form} onSubmit={onSubmit} autoComplete="on" noValidate>
             {authError && (
                 <div className={styles.alert} role="alert">
                     <AlertCircle className={styles.alertIcon} size={18} aria-hidden="true"/>
