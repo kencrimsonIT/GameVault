@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: 24px;
   width: 100%;
-  max-width: 1120px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 32px 16px 64px;
 
@@ -17,7 +17,17 @@
   gap: 24px;
 
   @media (min-width: 1024px) {
-    grid-template-columns: 1fr 340px;
+    grid-template-columns: 300px minmax(0, 1fr);
     align-items: start;
   }
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.content {
+  min-width: 0;
 }
